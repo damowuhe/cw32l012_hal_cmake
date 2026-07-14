@@ -25,14 +25,17 @@ __IO uint32_t uwTick = 0U;
  */
 HAL_StatusTypeDef HAL_Init(void)
 {
-    /* Configure SysTick to generate 1ms interrupts */
-    if (SysTick_Config(SystemCoreClock / TICK_FREQ_1KHZ) != 0U)
-    {
-        return HAL_ERROR;  /* SysTick configuration failed */
-    }
+    uint32_t ticks = SystemCoreClock / TICK_FREQ_1KHZ;
 
-    /* Set SysTick interrupt priority (lowest) */
-    NVIC_SetPriority(SysTick_IRQn, (1U << __NVIC_PRIO_BITS) - 1U);
+    if ((ticks - 1UL) > SysTick_LOAD_RELOAD_Msk)
+        return HAL_ERROR;
+
+    /* Configure SysTick directly — NVIC_SetPriority crashes CW32 (no SHP regs) */
+    SysTick->LOAD  = ticks - 1UL;
+    SysTick->VAL   = 0UL;
+    SysTick->CTRL  = SysTick_CTRL_CLKSOURCE_Msk
+                   | SysTick_CTRL_TICKINT_Msk
+                   | SysTick_CTRL_ENABLE_Msk;
 
     return HAL_OK;
 }

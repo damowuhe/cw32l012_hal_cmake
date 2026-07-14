@@ -32,7 +32,7 @@ typedef struct __ADC_HandleTypeDef
 {
   ADC_TypeDef *Instance;
   ADC_InitTypeDef Init;
-  DMA_HandleTypeDef *DMA_Handle;
+  struct __DMA_HandleTypeDef *DMA_Handle;
   HAL_LockTypeDef Lock;
   __IO uint32_t State;
   __IO uint32_t ErrorCode;

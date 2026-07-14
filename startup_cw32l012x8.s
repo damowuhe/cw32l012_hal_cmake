@@ -6,12 +6,6 @@
 .global g_pfnVectors
 .global Default_Handler
 
-.word _sidata
-.word _sdata
-.word _edata
-.word _sbss
-.word _ebss
-
 .section .text.Reset_Handler
 .weak Reset_Handler
 .type Reset_Handler, %function
@@ -33,7 +27,7 @@ LoopCopyDataInit:
   adds r4, r0, r3
   cmp r4, r1
   bcc CopyDataInit
-  
+
   ldr r2, =_sbss
   ldr r4, =_ebss
   movs r3, #0
@@ -50,6 +44,7 @@ LoopFillZerobss:
   bl __libc_init_array
   bl main
   bx lr
+  .ltorg
 .size Reset_Handler, .-Reset_Handler
 
 .section .text.Default_Handler,"ax",%progbits

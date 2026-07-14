@@ -13,6 +13,9 @@ extern "C" {
 
 /* UART base addresses defined in cw32l012.h */
 
+/* Forward declaration */
+struct __DMA_HandleTypeDef;
+
 typedef struct
 {
   uint32_t BaudRate;
@@ -36,8 +39,8 @@ typedef struct __UART_HandleTypeDef
   uint16_t TxXferSize;
   uint8_t *pRxBuffPtr;
   uint16_t RxXferSize;
-  DMA_HandleTypeDef *hdmatx;
-  DMA_HandleTypeDef *hdmarx;
+  struct __DMA_HandleTypeDef *hdmatx;
+  struct __DMA_HandleTypeDef *hdmarx;
   HAL_LockTypeDef Lock;
   __IO uint32_t gState;
   __IO uint32_t RxState;

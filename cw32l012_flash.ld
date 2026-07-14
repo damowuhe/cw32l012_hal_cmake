@@ -8,8 +8,8 @@ FLASH (rx)     : ORIGIN = 0x00000000, LENGTH = 64K
 
 _estack = ORIGIN(RAM) + LENGTH(RAM);
 
-_Min_Heap_Size = 0x200;
-_Min_Stack_Size = 0x400;
+_Min_Heap_Size = 0x000;
+_Min_Stack_Size = 0x800;
 
 SECTIONS
 {

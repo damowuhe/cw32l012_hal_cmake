@@ -40,7 +40,7 @@ typedef struct __TIM_HandleTypeDef
 {
   void *Instance;
   TIM_Base_InitTypeDef Init;
-  DMA_HandleTypeDef *hdma[TIM_CHANNEL_6 + 1U];
+  struct __DMA_HandleTypeDef *hdma;
   HAL_LockTypeDef Lock;
   __IO uint32_t State;
   __IO uint32_t Channel;
@@ -54,6 +54,7 @@ HAL_StatusTypeDef HAL_TIM_PWM_ConfigChannel(TIM_HandleTypeDef *htim, TIM_OC_Init
 HAL_StatusTypeDef HAL_TIM_PWM_Start(TIM_HandleTypeDef *htim, uint32_t Channel);
 void HAL_TIM_IRQHandler(TIM_HandleTypeDef *htim);
 void HAL_TIM_MspInit(TIM_HandleTypeDef *htim);
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
 
 #define __HAL_TIM_SET_COMPARE(__HANDLE__, __CHANNEL__, __COMPARE__)  ((void)0U)
 

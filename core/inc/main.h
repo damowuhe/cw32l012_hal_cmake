@@ -1,10 +1,3 @@
-/**
-  ******************************************************************************
-  * @file           : main.h
-  * @brief          : Header for main.c
-  ******************************************************************************
-  */
-
 #ifndef __MAIN_H
 #define __MAIN_H
 
@@ -15,6 +8,9 @@ extern "C" {
 #include "cw32l012_hal.h"
 
 void Error_Handler(void);
+
+#define LED_Pin       GPIO_PIN_13
+#define LED_GPIO_Port CW_GPIOC
 
 #ifdef __cplusplus
 }

@@ -26,8 +26,8 @@ typedef struct __I2C_HandleTypeDef
   I2C_InitTypeDef Init;
   uint8_t *pBuffPtr;
   uint16_t XferSize;
-  DMA_HandleTypeDef *hdmatx;
-  DMA_HandleTypeDef *hdmarx;
+  struct __DMA_HandleTypeDef *hdmatx;
+  struct __DMA_HandleTypeDef *hdmarx;
   HAL_LockTypeDef Lock;
   __IO uint32_t State;
   __IO uint32_t ErrorCode;
